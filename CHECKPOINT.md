@@ -1,24 +1,24 @@
 # CHECKPOINT — serrano3gxx (DumbOS / lineage-21.0 Android 14)
 
-- **Tanggal/Waktu:** 2026-12-04 01:25 WIB (Rebuild `user` build + fix LCD SELinux permissive & SystemUI WallpaperManager + USB ADB `aio_compat 0`)
+- **Tanggal/Waktu:** 2026-12-04 01:57 WIB (Build `user` **SELinux Enforcing** + fix LCD SystemUI WallpaperManager + sepolicy + USB ADB)
 - **Server:** `waffle.serverhive.in`
 - **Working Tree:** `/serverhive5/eiarf/dumbos-14`
 - **Target Device:** Samsung Galaxy S4 Mini 3G (`serrano3gxx`, `msm8930`)
 - **Platform Base:** `DumbOS-ROM/android@lineage-21.0` (`-m lineage-ul.xml`, `vendor/dumbos@1693220`, `frameworks/base@13d649d5`, `packages/apps/Settings@2fbab80d`)
 - **Build Variant:** `user` (`TARGET_BUILD_VARIANT=user`)
-- **Kernel:** Linux `3.4.113` (`eiarf/android_kernel_samsung_msm8930-common@lineage-21`, GCC 4.9, variant: `msm8930_serrano_eur_3g_defconfig`) | **SELinux:** `permissive` (`ALLOW_PERMISSIVE_SELINUX=1` di `init`)
+- **Kernel:** Linux `3.4.113` (`eiarf/android_kernel_samsung_msm8930-common@lineage-21`, GCC 4.9, variant: `msm8930_serrano_eur_3g_defconfig`) | **SELinux:** **`Enforcing`** (`ALLOW_PERMISSIVE_SELINUX=0`)
 - **ROM Version:** DumbOS 21.0 (`lineage-21.0` Android 14 / `AP2A.240905.003`)
 
 ---
 
-## 1. Verifikasi Partisi & Deliverables (Full Build `user` Terbaru)
+## 1. Verifikasi Partisi & Deliverables (Full Build `user` Enforcing)
 
 | Partition / Deliverable | Ukuran Aktual | Batas Budget Fisik | Penggunaan | Status | SHA-256 Checksum |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **`boot.img`** | `5,695,488` bytes (~5.43 MiB) | `10,485,760` bytes (10.0 MiB) | `54.32%` | **PASS** (+4.57 MiB free) | `9bceb991ee1908e1730fbf320931c689586d9353c091da25ecae131c2edcc490` |
-| **`system.img`** | `1,323,098,548` bytes (~1.23 GiB) | `1,572,864,000` bytes (1500 MiB) | `84.12%` | **PASS** (+238.19 MiB free) | `a9f1a639cfcfc230891b1cb974a7653c68411ac80bd4f0149586714ade6c7d8b` |
-| **`recovery.img`** | `11,782,144` bytes (~11.24 MiB) | `16,777,216` bytes (16.0 MiB) | `70.23%` | **PASS** (+4.76 MiB free) | `64c0e0f943b4527e03c0a39a319e7f763910886d71523c4354df422ba78927ae` |
-| **ROM Flashable ZIP** | `580,781,939` bytes (~553.9 MiB) | N/A (OTA package) | N/A | **PASS** | `f3772d59b7600ae0c12bfae2dae67c63799d32edd2420589c2297aefbaf7ba3b` |
+| **`system.img`** | `1,323,098,548` bytes (~1.23 GiB) | `1,572,864,000` bytes (1500 MiB) | `84.12%` | **PASS** (+238.19 MiB free) | `1f237304115cf529e3149acfb034faa320edfff9018afdf37bb317e1a2ffc328` |
+| **`recovery.img`** | `11,782,144` bytes (~11.24 MiB) | `16,777,216` bytes (16.0 MiB) | `70.23%` | **PASS** (+4.76 MiB free) | `c8bd1b9f591f90d645c20bde90caf6c739e165cf7feb99f8013b729522f88bd4` |
+| **ROM Flashable ZIP** | `580,830,160` bytes (~553.9 MiB) | N/A (OTA package) | N/A | **PASS** | `3f3acccfe2f40085a32ec13a8cd982933704044e3ba6e6c8f6244cb33f9dae26` |
 
 ### Lokasi Output Lokal & Web Server
 - **Folder Lokal:** `D:\Custom Rom's Stuff\Project Custom Rom Samsung Galaxy S4 Mini\`
@@ -32,10 +32,10 @@
 - **Platform (`SherifMoShalaby/android_patches_samsung_melius@lineage-21`):**
   - 28 patch diterapkan bersih via `git am --3way` (skipping `build/release` dan `packages/services/Mms`).
 - **Patch Idempotent Lokal (`patches/`):**
-  1. `patches/device_samsung_serrano-common/0001-serrano-common-Drop-deprecated-ILineagePower-from-Po.patch`
-  2. `patches/device_samsung_serrano-common/0003-init.qcom.power.rc-disable-usb-ffs-aio-compat.patch` — Set `sys.usb.ffs.aio_compat 0` agar USB ADB tidak macet `offline` di kernel 3.4 `f_ffs` (tanpa hardcode RSA `adbkey.pub`, tetap pakai popup RSA standar).
-  3. `patches/device_samsung_serrano3gxx/0001-serrano3gxx-ignore-neverallows-for-user-build.patch` — Menambahkan `SELINUX_IGNORE_NEVERALLOWS := true` di `BoardConfig.mk`.
-  4. `patches/system_core/0002-init-allow-permissive-selinux-on-user-build.patch` — Mengaktifkan `-DALLOW_PERMISSIVE_SELINUX=1` di `system/core/init/Android.bp` agar `androidboot.selinux=permissive` tidak diabaikan pada varian `user` (perbaikan akar masalah LCD mati & penolakan properti `init`).
+  1. `patches/device_samsung_msm8930-common/0001-sepolicy-allow-rild-radio-core-and-wifi-tombstone.patch` — Menambahkan aturan `rild` (`radio_core_data_file`) dan `hal_wifi_default` (`vendor_tombstone_data_file`) dari audit `avc: denied` aktual untuk **SELinux Enforcing**.
+  2. `patches/device_samsung_serrano-common/0001-serrano-common-Drop-deprecated-ILineagePower-from-Po.patch`
+  3. `patches/device_samsung_serrano-common/0003-init.qcom.power.rc-disable-usb-ffs-aio-compat.patch` — Set `sys.usb.ffs.aio_compat 0` dan hapus `setprop ro.adb.nonblocking_ffs` / `persist.adb.nonblocking_ffs` yang memicu penolakan SELinux di `vendor_init` (karena sudah ada di `system_prop.mk`).
+  4. `patches/device_samsung_serrano3gxx/0001-serrano3gxx-ignore-neverallows-for-user-build.patch` — Menambahkan `SELINUX_IGNORE_NEVERALLOWS := true` di `BoardConfig.mk`.
   5. `patches/system_sepolicy/0001-su-wrap-su-te-in-userdebug_or_eng-for-user-build.patch` — Membungkus `system/sepolicy/private/su.te` dengan `userdebug_or_eng(...)`.
   6. `patches/frameworks_base/0001-WallpaperManager-guard-null-sGlobals-in-lockScreenWa.patch` — Guard `sGlobals == null` pada `WallpaperManager.lockScreenWallpaperExists()` untuk menghentikan crash loop `com.android.systemui` saat `config_enableWallpaperService=false`.
   7. `patches/vendor_dumbos/0001-DumbLauncher-add-missing-recents_hint-string.patch` — Menambahkan `@string/recents_hint` di `DumbLauncher/res/values/strings.xml`.
