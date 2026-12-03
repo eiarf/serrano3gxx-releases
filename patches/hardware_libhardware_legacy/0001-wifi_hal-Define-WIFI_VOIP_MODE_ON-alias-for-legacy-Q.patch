@@ -1,0 +1,25 @@
+From 8d23aca2793eb346df81c8e74fbc25ddcde61467 Mon Sep 17 00:00:00 2001
+From: eiarf <eiarf@serverhive.in>
+Date: Wed, 25 Nov 2026 21:01:19 +0000
+Subject: [PATCH] wifi_hal: Define WIFI_VOIP_MODE_ON alias for legacy QCOM wlan
+ HAL
+
+---
+ include/hardware_legacy/wifi_hal.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/include/hardware_legacy/wifi_hal.h b/include/hardware_legacy/wifi_hal.h
+index 2f71037..1bfa25f 100644
+--- a/include/hardware_legacy/wifi_hal.h
++++ b/include/hardware_legacy/wifi_hal.h
+@@ -131,6 +131,7 @@ typedef enum {
+ typedef enum {
+   WIFI_VOIP_MODE_OFF = 0,
+   WIFI_VOIP_MODE_VOICE  = 1,
++  WIFI_VOIP_MODE_ON = 1,
+ } wifi_voip_mode;
+ 
+ /* List of interface types supported */
+-- 
+2.43.0
+

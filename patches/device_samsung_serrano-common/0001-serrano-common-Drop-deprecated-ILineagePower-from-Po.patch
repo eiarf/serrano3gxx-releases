@@ -1,0 +1,47 @@
+From 25937228a349dba37e603a9c9980aa9d5255c524 Mon Sep 17 00:00:00 2001
+From: eiarf <eiarf@serverhive.in>
+Date: Wed, 25 Nov 2026 21:01:19 +0000
+Subject: [PATCH] serrano-common: Drop deprecated ILineagePower from Power.h
+
+---
+ hidl/power/Power.h | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/hidl/power/Power.h b/hidl/power/Power.h
+index 01bf5f3..312dd3e 100644
+--- a/hidl/power/Power.h
++++ b/hidl/power/Power.h
+@@ -18,7 +18,6 @@
+ #define ANDROID_HARDWARE_POWER_V1_1_POWER_H
+ 
+ #include <android/hardware/power/1.1/IPower.h>
+-#include <vendor/lineage/power/1.0/ILineagePower.h>
+ #include <hardware/power.h>
+ #include <hidl/MQDescriptor.h>
+ #include <hidl/Status.h>
+@@ -39,12 +38,10 @@ namespace implementation {
+ using ::android::hardware::power::V1_0::Feature;
+ using ::android::hardware::power::V1_0::PowerHint;
+ using ::android::hardware::power::V1_1::IPower;
+-using ::vendor::lineage::power::V1_0::ILineagePower;
+-using ::vendor::lineage::power::V1_0::LineageFeature;
+ using ::android::hardware::Return;
+ using ::android::hardware::Void;
+ 
+-struct Power : public IPower, public ILineagePower {
++struct Power : public IPower {
+     // Methods from ::android::hardware::power::V1_0::IPower follow.
+     Power();
+     status_t registerAsSystemService();
+@@ -56,8 +53,6 @@ struct Power : public IPower, public ILineagePower {
+     Return<void> getSubsystemLowPowerStats(getSubsystemLowPowerStats_cb _hidl_cb) override;
+     Return<void> powerHintAsync(PowerHint hint, int32_t data) override;
+ 
+-    // Methods from ::vendor::lineage::power::V1_0::ILineagePower follow.
+-    Return<int32_t> getFeature(LineageFeature feature) override;
+ };
+ 
+ }  // namespace implementation
+-- 
+2.43.0
+

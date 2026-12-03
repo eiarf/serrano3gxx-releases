@@ -1,0 +1,12 @@
+diff --git a/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java b/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
+index 2b8bc93..1e53e43 100644
+--- a/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
++++ b/src/com/android/settings/widget/HighlightablePreferenceGroupAdapter.java
+@@ -31,6 +31,7 @@ import android.view.View;
+ 
+ import androidx.annotation.NonNull;
+ import androidx.annotation.VisibleForTesting;
++import androidx.preference.Preference;
+ import androidx.preference.PreferenceGroup;
+ import androidx.preference.PreferenceGroupAdapter;
+ import androidx.preference.PreferenceScreen;

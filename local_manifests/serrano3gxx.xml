@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="eiarf" fetch="https://github.com/eiarf" />
+  <remote name="melius" fetch="https://github.com/SherifMoShalaby" />
+  <remote name="sileshn" fetch="https://github.com/sileshn" />
+
+  <!-- Device Trees: Ported to Lineage-21 by eiarf -->
+  <project name="android_device_samsung_serrano-common" path="device/samsung/serrano-common" remote="eiarf" revision="lineage-21" />
+  <project name="android_device_samsung_serrano3gxx" path="device/samsung/serrano3gxx" remote="eiarf" revision="lineage-21" />
+
+  <!-- Platform HALs & Kernel: Forked & Maintained by eiarf (based on SherifMoShalaby) -->
+  <project name="android_device_samsung_msm8930-common" path="device/samsung/msm8930-common" remote="eiarf" revision="lineage-21" />
+  <project name="android_kernel_samsung_msm8930-common" path="kernel/samsung/msm8930-common" remote="eiarf" revision="lineage-21" />
+
+  <!-- Proprietary blobs: sileshn repo contains serrano-common & serrano3gxx -->
+  <project name="proprietary_vendor_samsung" path="vendor/samsung" remote="sileshn" revision="cc233fcd5b64b977caa5114aea4ec99d6708dd7e" upstream="lineage-18.1" />
+
+  <!-- Samsung common dependencies -->
+  <project name="LineageOS/android_device_samsung_qcom-common" path="device/samsung/qcom-common" remote="github" revision="lineage-21" />
+  <project name="LineageOS/android_hardware_samsung" path="hardware/samsung" remote="github" revision="lineage-21" />
+
+  <!-- Overrides -->
+  <remove-project name="android_hardware_qcom_wlan" />
+  <remove-project name="platform/prebuilts/qemu-kernel" />
+  <project path="hardware/qcom-caf/wlan" name="android_hardware_qcom_wlan" remote="dumbos" revision="lineage-20.0-caf" />
+</manifest>

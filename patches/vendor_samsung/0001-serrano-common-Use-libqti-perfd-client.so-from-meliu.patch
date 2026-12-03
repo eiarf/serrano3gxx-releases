@@ -1,0 +1,25 @@
+From 64b7e97ecde197fa59d8b23541b0f46fe8434863 Mon Sep 17 00:00:00 2001
+From: eiarf <eiarf@serverhive.in>
+Date: Wed, 25 Nov 2026 21:11:16 +0000
+Subject: [PATCH] serrano-common: Use libqti-perfd-client.so from melius-common
+
+---
+ serrano-common/serrano-common-vendor.mk | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/serrano-common/serrano-common-vendor.mk b/serrano-common/serrano-common-vendor.mk
+index 100eecd..f8e8024 100644
+--- a/serrano-common/serrano-common-vendor.mk
++++ b/serrano-common/serrano-common-vendor.mk
+@@ -99,7 +99,7 @@ PRODUCT_COPY_FILES += \
+     vendor/samsung/serrano-common/proprietary/vendor/lib/libqmi_csi.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqmi_csi.so \
+     vendor/samsung/serrano-common/proprietary/vendor/lib/libqmi_encdec.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqmi_encdec.so \
+     vendor/samsung/serrano-common/proprietary/vendor/lib/libqmiservices.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqmiservices.so \
+-    vendor/samsung/serrano-common/proprietary/vendor/lib/libqti-perfd-client.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqti-perfd-client.so \
++    vendor/samsung/melius-common/proprietary/vendor/lib/libqti-perfd-client.so:$(TARGET_COPY_OUT_VENDOR)/lib/libqti-perfd-client.so \
+     vendor/samsung/serrano-common/proprietary/vendor/lib/libril-qcril-hook-oem.so:$(TARGET_COPY_OUT_VENDOR)/lib/libril-qcril-hook-oem.so \
+     vendor/samsung/serrano-common/proprietary/vendor/lib/libsc-a3xx.so:$(TARGET_COPY_OUT_VENDOR)/lib/libsc-a3xx.so \
+     vendor/samsung/serrano-common/proprietary/vendor/lib/libsensor1.so:$(TARGET_COPY_OUT_VENDOR)/lib/libsensor1.so \
+-- 
+2.43.0
+
