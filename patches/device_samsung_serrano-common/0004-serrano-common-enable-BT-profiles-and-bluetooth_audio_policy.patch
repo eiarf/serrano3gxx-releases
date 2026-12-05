@@ -1,0 +1,59 @@
+diff --git a/audio/audio_policy_configuration.xml b/audio/audio_policy_configuration.xml
+index dd1626f..21912ab 100644
+--- a/audio/audio_policy_configuration.xml
++++ b/audio/audio_policy_configuration.xml
+@@ -163,7 +163,7 @@
+         </module>
+ 
+         <!-- A2DP Input Audio HAL -->
+-        <xi:include href="a2dp_audio_policy_configuration.xml"/>
++        <xi:include href="bluetooth_audio_policy_configuration.xml"/>
+ 
+         <!-- Usb Audio HAL -->
+         <xi:include href="usb_audio_policy_configuration.xml"/>
+diff --git a/rootdir/init.qcom.power.rc b/rootdir/init.qcom.power.rc
+index 4a4e8b5..6b67d97 100644
+--- a/rootdir/init.qcom.power.rc
++++ b/rootdir/init.qcom.power.rc
+@@ -35,9 +35,7 @@ on fs
+     wait /dev/block/platform/${ro.boot.bootdevice}
+     symlink /dev/block/platform/${ro.boot.bootdevice} /dev/block/bootdevice
+ 
+-    setprop sys.usb.ffs.aio_compat 1
+-    setprop persist.adb.nonblocking_ffs 0
+-    setprop ro.adb.nonblocking_ffs 0
++    setprop sys.usb.ffs.aio_compat 0
+ 
+ on boot
+     chown system system /sys/kernel/cpufreq_limit/limited_max_freq
+diff --git a/serrano-common.mk b/serrano-common.mk
+index fcaf737..843b076 100644
+--- a/serrano-common.mk
++++ b/serrano-common.mk
+@@ -62,7 +62,7 @@ PRODUCT_COPY_FILES += \
+     $(LOCAL_PATH)/audio/mixer_paths.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/mixer_paths.xml
+ 
+ PRODUCT_COPY_FILES += \
+-    frameworks/av/services/audiopolicy/config/a2dp_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_audio_policy_configuration.xml \
++    frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration.xml \
+     frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
+     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
+     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml
+diff --git a/system_prop.mk b/system_prop.mk
+index e48ea07..efefce3 100644
+--- a/system_prop.mk
++++ b/system_prop.mk
+@@ -109,3 +109,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
+ PRODUCT_SYSTEM_PROPERTIES += \
+     ro.adb.nonblocking_ffs=0 \
+     persist.adb.nonblocking_ffs=0
++
++# Bluetooth profiles (Android 14 sysprop-based Config)
++PRODUCT_SYSTEM_PROPERTIES += \
++    bluetooth.profile.a2dp.source.enabled=true \
++    bluetooth.profile.avrcp.target.enabled=true \
++    bluetooth.profile.hfp.ag.enabled=true \
++    bluetooth.profile.hid.host.enabled=true \
++    bluetooth.profile.opp.enabled=true \
++    bluetooth.profile.pan.nap.enabled=true \
++    bluetooth.profile.pan.panu.enabled=true
